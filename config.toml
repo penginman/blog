@@ -97,10 +97,10 @@ timeZone = "Asia/Shanghai"
     start_year = 2020
     end_year = 0
 
-  # Logo 与图标（指向站点 static/ 资源）
+  # Logo 与图标（使用主题自带的仙人掌 logo，指向主题 static/images/logo.png）
   [params.logo]
     enabled = true
-    url = "/avatar.png"
+    url = "/images/logo.png"
     width = 50
     height = 50
   [params.favicon]
