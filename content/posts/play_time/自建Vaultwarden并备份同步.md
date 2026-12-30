@@ -40,13 +40,13 @@ services:
 
 在1panel的高级功能-WAF-网站设置，找到创建的站点，然后设置访问频率
 
-![image.png](https://img.braindance.top/file/2024/04/1744507809102_image.png)
+![](https://img.braindance.top/2026/01/1panel_site_config-ffc38ba5627323f343a15887451a358e.png)
 
 然后在Cloudflare WAF中创建一个**速率限制**
 
-![image.png](https://img.braindance.top/file/2024/04/pZBr6nA3.png)
+![](https://img.braindance.top/2026/01/cf-waf-598953f5ece0137aa1c480fe5160afe1.png)
 
-![image.png](https://img.braindance.top/file/2024/04/nIDfbV3g.png)
+![](https://img.braindance.top/2026/01/freq-rules-7700cb3b29aa676149c95e16b0c71f65.png)
 
 **添加自定义规则设置**：
 
@@ -68,7 +68,7 @@ services:
 
 因为admin页面权限过大，平时也用不到，所以可以在1panel中配置路径重定向到127.0.0.1，需要更改配置的时候关掉重定向，修改关闭再打开。
 
-![image.png](https://img.braindance.top/file/2024/04/ZUOYha2U.png)
+![](https://img.braindance.top/2026/01/vaultwarden-site-config-bb96e4e43980964f305cd66766fc39c0.png)
 
 ## 其他配置
 
