@@ -1,0 +1,161 @@
+# Cactus 主题（自维护 fork: github.com/penginman/hugo-theme-cactus）
+# 完整参数说明见 themes/cactus/README.zh-CN.md「配置对照表」
+
+baseURL = "https://www.braindance.top/"
+title = "Braindance"
+theme = "cactus"
+defaultContentLanguage = "zh-cn"
+timeZone = "Asia/Shanghai"
+
+# 保留旧站 URL 结构（stack 主题时代的 permalink）
+[permalinks]
+  [permalinks.page]
+    posts = "/articles/:year/:month/:slug/"
+    page = "/:slug/"
+
+# 分页大小（归档页与 show_all_posts 共用）
+[pagination]
+  pagerSize = 10
+
+# ----------------------------------------------------------------------------
+# 构建必需配置（Hugo 不会从主题自动合并这些段落）
+# ----------------------------------------------------------------------------
+
+# 本地搜索索引输出
+[outputs]
+  home = ["HTML", "RSS", "SEARCHINDEX"]
+
+[mediaTypes]
+  [mediaTypes."application/vnd.cactus.search+json"]
+    suffixes = ["json"]
+
+[outputFormats]
+  [outputFormats.SEARCHINDEX]
+    mediaType = "application/vnd.cactus.search+json"
+    baseName = "searchindex"
+    isPlainText = true
+    notAlternative = true
+
+# Chroma 服务端高亮与目录
+[markup]
+  [markup.highlight]
+    codeFences = true
+    lineNumbers = false        # 单个代码块加 {linenos=table} 可显示行号
+    lineNumbersInTable = true
+    noClasses = false          # 必须 false：Chroma 输出 class 供主题套高亮配色
+    tabWidth = 4
+    wrapperClass = "highlight"
+  [markup.tableOfContents]
+    startLevel = 1
+    endLevel = 4
+  [markup.goldmark.renderer]
+    unsafe = true             # 兼容旧文章中的原生 HTML
+
+# 分类标签
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+# ----------------------------------------------------------------------------
+# 主题参数
+# ----------------------------------------------------------------------------
+
+[params]
+  author = "Braindance"
+  description = "为世界上所有的美好而战"
+  colorscheme = "white"       # 亮色（dark / light / classic / white）
+  direction = "ltr"
+  date_format = "2006-01-02"
+  tags_overview = true
+  rss = true
+  search = true
+
+  # 社交链接（icon 为内置图标名；mail 显示信封）
+  [[params.social_links]]
+    icon = "github"
+    link = "https://github.com/penginman"
+  [[params.social_links]]
+    icon = "mail"
+    label = "braindance258@outlook.com"
+    link = "mailto:braindance258@outlook.com"
+  [[params.social_links]]
+    icon = "steam"
+    link = "https://steamcommunity.com/profiles/76561198087453995/"
+  [[params.social_links]]
+    icon = "bilibili"
+    link = "https://space.bilibili.com/15218027"
+  [[params.social_links]]
+    icon = "rss"
+    link = "/index.xml"
+
+  [params.posts_overview]
+    show_all_posts = false
+    post_count = 10
+    sort_updated = false
+
+  [params.copyright]
+    start_year = 2020
+    end_year = 0
+
+  # Logo 与图标（指向站点 static/ 资源）
+  [params.logo]
+    enabled = true
+    url = "/avatar.png"
+    width = 50
+    height = 50
+  [params.favicon]
+    [params.favicon.desktop]
+      url = "/favicon.ico"
+    [params.favicon.android]
+      url = "/android-chrome-192x192.png"
+    [params.favicon.apple]
+      url = "/apple-touch-icon.png"
+
+  # 评论：Twikoo（自建 twikoo.braindance.top… 见 twikoo.braindance.top）
+  [params.twikoo]
+    enabled = true
+    envId = "https://twikoo.braindance.top/"
+
+  # MathJax v3
+  [params.mathjax]
+    enabled = true
+
+  # 统计
+  [params.google_analytics]
+    enabled = true
+    id = "G-0CQLT1ENWK"
+
+# ----------------------------------------------------------------------------
+# 导航
+# ----------------------------------------------------------------------------
+
+[[menus.main]]
+  identifier = "home"
+  name = "首页"
+  url = "/"
+  weight = 10
+[[menus.main]]
+  identifier = "articles"
+  name = "归档"
+  url = "/archives/"
+  weight = 20
+[[menus.main]]
+  identifier = "tag"
+  name = "标签"
+  url = "/tags/"
+  weight = 30
+[[menus.main]]
+  identifier = "about"
+  name = "关于"
+  url = "/about/"
+  weight = 40
+[[menus.main]]
+  identifier = "links"
+  name = "友链"
+  url = "/links/"
+  weight = 50
+[[menus.main]]
+  identifier = "travelling"
+  name = "开往"
+  url = "https://www.travellings.cn/go.html"
+  weight = 60
