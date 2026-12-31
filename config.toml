@@ -69,6 +69,7 @@ timeZone = "Asia/Shanghai"
   tags_overview = false
   rss = true
   search = true
+  highlight = "github"
 
   # 社交链接（icon 为内置图标名；mail 显示信封）
   [[params.social_links]]
@@ -91,7 +92,7 @@ timeZone = "Asia/Shanghai"
   [params.posts_overview]
     show_all_posts = false
     post_count = 10
-    sort_updated = false
+    sort_updated = true
 
   [params.copyright]
     start_year = 2020
